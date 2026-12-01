@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Scopri la gelateria di Crema & Cioccolato a Pieve Tesino.">
+
+    <meta name="theme-color" content="#183D32">
+
+    <title>Gelateria | Crema & Cioccolato</title>
+
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS PRINCIPALE -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- STILI SPECIFICI GELATERIA -->
+    <style>
+        .category-page {
+            background: #F3EFE6;
+            color: #183D32;
+            overflow-x: hidden;
+        }
+
+        /* SLIDER */
+
+        .gelateria-slider {
+            position: relative;
+            width: 100%;
+            height: 85vh;
+            min-height: 520px;
+            max-height: 950px;
+            overflow: hidden;
+            background: #183D32;
+        }
+
+        .gelateria-slides {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .gelateria-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease, visibility 1s ease;
+            background: #183D32;
+        }
+
+        .gelateria-slide.is-active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .gelateria-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .gelateria-slider-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background:
+                linear-gradient(
+                    0deg,
+                    rgba(15, 35, 28, .38) 0%,
+                    transparent 45%
+                );
+        }
+
+        .gelateria-slider-caption {
+            position: absolute;
+            z-index: 3;
+            left: 8%;
+            bottom: 55px;
+            color: #F3EFE6;
+            font-family: 'Manrope', sans-serif;
+            font-size: .68rem;
+            font-weight: 600;
+            letter-spacing: .2em;
+        }
+
+        .gelateria-slider-progress {
+            position: absolute;
+            z-index: 3;
+            right: 8%;
+            bottom: 59px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .gelateria-slider-progress span {
+            width: 28px;
+            height: 2px;
+            background: rgba(243, 239, 230, .4);
+            transition: background .4s ease;
+        }
+
+        .gelateria-slider-progress span.is-active {
+            background: #B49A70;
+        }
+
+        /* BLOCCO TESTUALE */
+
+        .category-intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 9%;
+            padding: 140px 10%;
+        }
+
+        .category-intro-label {
+            display: block;
+            margin-bottom: 25px;
+            color: #B49A70;
+            font-family: 'Manrope', sans-serif;
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .18em;
+        }
+
+        .category-intro h1 {
+            margin: 0;
+            color: #183D32;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 5vw, 5.5rem);
+            font-weight: 500;
+            line-height: .95;
+            letter-spacing: -.035em;
+        }
+
+        .category-intro-text p {
+            color: #5F5A53;
+            font-family: 'Manrope', sans-serif;
+            font-size: .92rem;
+            line-height: 2;
+        }
+
+        .category-intro-text p + p {
+            margin-top: 20px;
+        }
+
+        /* CHIUSURA */
+
+        .category-closing {
+            padding: 110px 8%;
+            background: #183D32;
+            text-align: center;
+        }
+
+        .category-closing span {
+            color: #B49A70;
+            font-family: 'Manrope', sans-serif;
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .2em;
+        }
+
+        .category-closing h2 {
+            margin: 22px 0 0;
+            color: #F3EFE6;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 7vw, 6.5rem);
+            font-weight: 500;
+            line-height: .9;
+        }
+
+        .category-back {
+            display: inline-block;
+            margin-top: 35px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #B49A70;
+            color: #B49A70;
+            font-family: 'Manrope', sans-serif;
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .13em;
+            text-decoration: none;
+            transition: opacity .3s ease;
+        }
+
+        .category-back:hover {
+            opacity: .7;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+            .gelateria-slider {
+                height: 72vh;
+                min-height: 430px;
+            }
+
+            .gelateria-slider-caption {
+                left: 7%;
+                bottom: 35px;
+                font-size: .58rem;
+            }
+
+            .gelateria-slider-progress {
+                right: 7%;
+                bottom: 39px;
+                gap: 5px;
+            }
+
+            .gelateria-slider-progress span {
+                width: 19px;
+            }
+
+            .category-intro {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                padding: 90px 8%;
+            }
+
+            .category-closing {
+                padding: 85px 7%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .gelateria-slide {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="category-page">
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+
+        <a href="index.html#home" class="logo" aria-label="Crema & Cioccolato - Home">
+            <img
+                src="images/logo/logo-crema-cioccolato.png"
+                alt="Crema & Cioccolato"
+            >
+        </a>
+
+        <nav class="navigation">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#locale">Il locale</a>
+            <a href="index.html#specialita">Specialità</a>
+            <a href="index.html#gallery">Gallery</a>
+            <a href="index.html#contatti">Contatti</a>
+        </nav>
+
+        <button class="menu-toggle" aria-label="Apri menu">
+            <span></span>
+            <span></span>
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- SLIDER FOTOGRAFICO -->
+        <section class="gelateria-slider" aria-label="Immagini della gelateria">
+
+            <div class="gelateria-slides">
+
+                <!-- SLIDE 1: INSERIRE IMMAGINE -->
+                <div class="gelateria-slide is-active">
+                    <!-- <img src="images/gelateria/gelateria-1.webp" alt="Gelateria Crema & Cioccolato"> -->
+                </div>
+
+                <!-- SLIDE 2: INSERIRE IMMAGINE -->
+                <div class="gelateria-slide">
+                    <!-- <img src="images/gelateria/gelateria-2.webp" alt="Le nostre specialità"> -->
+                </div>
+
+                <!-- SLIDE 3: INSERIRE IMMAGINE -->
+                <div class="gelateria-slide">
+                    <!-- <img src="images/gelateria/gelateria-3.webp" alt="Il piacere della gelateria"> -->
+                </div>
+
+                <!-- SLIDE 4: INSERIRE IMMAGINE -->
+                <div class="gelateria-slide">
+                    <!-- <img src="images/gelateria/gelateria-4.webp" alt="Crema & Cioccolato"> -->
+                </div>
+
+            </div>
+
+            <div class="gelateria-slider-overlay"></div>
+
+            <span class="gelateria-slider-caption">
+                CREMA & CIOCCOLATO · GELATERIA
+            </span>
+
+            <div class="gelateria-slider-progress" aria-hidden="true">
+                <span class="is-active"></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+        </section>
+
+        <!-- BLOCCO TESTUALE -->
+        <section class="category-intro">
+
+            <div class="category-intro-heading">
+
+                <span class="category-intro-label">
+                    01 — IL MONDO DELLA GELATERIA
+                </span>
+
+                <h1>
+                    IL PIACERE<br>
+                    DELLA<br>
+                    FRESCHEZZA.
+                </h1>
+
+            </div>
+
+            <div class="category-intro-text">
+
+                <p>
+                    Ci sono sapori capaci di trasformare una semplice
+                    pausa in un momento speciale. La gelateria è
+                    un piccolo mondo fatto di piacere, freschezza
+                    e occasioni da condividere.
+                </p>
+
+                <p>
+                    Da Crema & Cioccolato ogni visita è un invito
+                    a rallentare, scegliere il proprio momento
+                    e lasciarsi sorprendere dal gusto.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CHIUSURA -->
+        <section class="category-closing">
+
+            <span>CREMA & CIOCCOLATO</span>
+
+            <h2>
+                IL GUSTO DI<br>
+                SENTIRSI A CASA.
+            </h2>
+
+            <a href="index.html#specialita" class="category-back">
+                TORNA A SCOPRIRE LE NOSTRE SPECIALITÀ ↗
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-brand">
+            CREMA <span>&</span> CIOCCOLATO
+        </div>
+
+        <p>
+            Il piacere di ogni momento.
+        </p>
+
+        <div class="footer-bottom">
+
+            <span>© 2026 CREMA & CIOCCOLATO</span>
+
+            <span>PIEVE TESINO · TRENTINO</span>
+
+            <a href="index.html#home">TORNA ALLA HOME ↑</a>
+
+        </div>
+
+    </footer>
+
+    <!-- SLIDER AUTOMATICO -->
+    <script>
+        const slides = document.querySelectorAll('.gelateria-slide');
+        const progressBars = document.querySelectorAll('.gelateria-slider-progress span');
+
+        let currentSlide = 0;
+
+        function showNextSlide() {
+            slides[currentSlide].classList.remove('is-active');
+            progressBars[currentSlide].classList.remove('is-active');
+
+            currentSlide = (currentSlide + 1) % slides.length;
+
+            slides[currentSlide].classList.add('is-active');
+            progressBars[currentSlide].classList.add('is-active');
+        }
+
+        setInterval(showNextSlide, 2500);
+    </script>
+
+    <!-- JAVASCRIPT DEL SITO -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
