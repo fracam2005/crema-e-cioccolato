@@ -5,22 +5,55 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    /* 01 — PRELOADER */
+   
 
-    const preloader = document.getElementById("preloader");
+/* 01 — VIDEO PRELOADER */
 
-    /*if (preloader) {
+const preloader = document.getElementById("preloader");
+const preloaderVideo = document.getElementById("preloader-video");
+
+if (preloader && preloaderVideo) {
+
+    let preloaderClosed = false;
+
+    function hidePreloader() {
+        if (preloaderClosed) return;
+
+        preloaderClosed = true;
+        preloader.classList.add("is-hidden");
+
         setTimeout(() => {
-            preloader.style.transition = "opacity 0.7s ease";
-            preloader.style.opacity = "0";
-            preloader.style.pointerEvents = "none";
+            preloader.remove();
+        }, 400);
+    }
 
-            setTimeout(() => {
-                preloader.remove();
-            }, 700);
+    // Mostra il video dall'inizio
+    preloaderVideo.currentTime = 0;
 
-        }, 900);
-    } */
+    // Chiude il preloader dopo circa 2 secondi
+    const preloaderTimer = setTimeout(hidePreloader, 2000);
+
+    // Se il video termina prima, chiude subito
+    preloaderVideo.addEventListener("ended", () => {
+        clearTimeout(preloaderTimer);
+        hidePreloader();
+    }, { once: true });
+
+    // Se il video non funziona, mostra comunque la Home
+    preloaderVideo.addEventListener("error", () => {
+        clearTimeout(preloaderTimer);
+        hidePreloader();
+    }, { once: true });
+
+    preloaderVideo.play().catch(() => {
+        clearTimeout(preloaderTimer);
+        hidePreloader();
+    });
+
+} else if (preloader) {
+    preloader.classList.add("is-hidden");
+    setTimeout(() => preloader.remove(), 400);
+}
 
 
     /* 02 — HEADER SCROLL */
@@ -154,5 +187,82 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     console.log("Crema & Cioccolato — Website initialized.");
+
+});
+/* ==========================================================
+   EVENTI — AUTOMATIC HORIZONTAL SLIDER
+   ========================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const slider = document.querySelector(".events-slider");
+    const track = document.querySelector(".events-track");
+    const slides = document.querySelectorAll(".events-slide");
+    const indicators = document.querySelector(".events-indicators");
+
+    if (!slider || !track || !slides.length || !indicators) return;
+
+    let currentSlide = 0;
+    let autoplay;
+
+    // Crea gli indicatori
+    slides.forEach((slide, index) => {
+
+        const button = document.createElement("button");
+
+        button.setAttribute("aria-label", "Mostra immagine " + (index + 1));
+
+        button.addEventListener("click", () => {
+            goToSlide(index);
+            restartAutoplay();
+        });
+
+        indicators.appendChild(button);
+
+    });
+
+    const dots = indicators.querySelectorAll("button");
+
+    function goToSlide(index) {
+
+        currentSlide = index;
+
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === currentSlide);
+        });
+
+    }
+
+    function nextSlide() {
+
+        const next = (currentSlide + 1) % slides.length;
+
+        goToSlide(next);
+
+    }
+
+    function startAutoplay() {
+
+        autoplay = setInterval(nextSlide, 2000);
+
+    }
+
+    function restartAutoplay() {
+
+        clearInterval(autoplay);
+        startAutoplay();
+
+    }
+
+    // Pausa quando il visitatore interagisce con lo slider
+    slider.addEventListener("mouseenter", () => clearInterval(autoplay));
+
+    slider.addEventListener("mouseleave", startAutoplay);
+
+    // Stato iniziale
+    goToSlide(0);
+    startAutoplay();
 
 });

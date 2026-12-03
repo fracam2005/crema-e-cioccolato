@@ -22,19 +22,30 @@
 
 <body>
 
-<!-- PRELOADER ANIMATO --> 
+
+<!-- PRELOADER VIDEO -->
 <div id="preloader">
 
     <div class="preloader-logo">
 
-        <img
-            src="images/logo/logo-crema-cioccolato.png"
-            alt="Crema & Cioccolato"
+        <video
+            id="preloader-video"
+            autoplay
+            muted
+            playsinline
+            preload="auto"
+            aria-label="Animazione del logo Crema & Cioccolato"
         >
+            <source
+                src="images/logo/logo-preloader.webm"
+                type="video/webm"
+            >
+        </video>
 
     </div>
 
 </div>
+
 
 
     <!-- NAVIGAZIONE -->
@@ -324,77 +335,95 @@
 
     </div>
 
+<!-- EVENTI -->
+<section class="section events-section" id="gallery">
+
+    <div class="events-heading">
+
+        <span>CREMA & CIOCCOLATO · PIEVE TESINO</span>
+
+        <h2>
+            L'ATMOSFERA GIUSTA<br>
+            PER RENDERE IL TUO EVENTO<br>
+            INDIMENTICABILE.
+        </h2>
+
+    </div>
+
+    <!-- SLIDER EVENTI -->
+    <div class="events-slider">
+
+        <div class="events-track">
+
+            <div class="events-slide">
+                <img src="images/gallery/eventi/eventi_1.png"
+                     alt="Allestimento speciale per eventi">
+            </div>
+
+            <div class="events-slide">
+                <img src="images/gallery/eventi/eventi_2.png"
+                     alt="Momenti di convivialità nel locale">
+            </div>
+
+            <div class="events-slide">
+                <img src="images/gallery/eventi/eventi_3.png"
+                     alt="Spazio dedicato agli eventi">
+            </div>
+
+            <div class="events-slide">
+                <img src="images/gallery/eventi/eventi_4.png"
+                     alt="Allestimento della tavola">
+            </div>
+
+            <div class="events-slide">
+                <img src="images/gallery/eventi/eventi_5.png"
+                     alt="Torta per una festa speciale">
+            </div>
+
+            <div class="events-slide">
+                <img src="images/gallery/eventi/eventi_6.png"
+                     alt="Momenti da festeggiare">
+            </div>
+
+            <div class="events-slide">
+                <img src="images/gallery/eventi/eventi_7.png"
+                     alt="Buffet per occasioni speciali">
+            </div>
+
+            <div class="events-slide">
+                <img src="images/gallery/eventi/evento_8.png"
+                     alt="Proposte per eventi e ricevimenti">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- INDICATORI -->
+    <div class="events-indicators"></div>
+
+    <!-- WHATSAPP -->
+    <div class="events-cta">
+
+        <a
+            href="https://wa.me/393207012776?text=Salve%2C%20voglio%20organizzare%20il%20mio%20evento%20nel%20vostro%20locale.%0A%0ATipo%20di%20evento%3A%20%0AGiorno%20desiderato%3A%20%0ANumero%20ospiti%3A%20"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="events-button">
+
+            CHIEDI PIÙ INFORMAZIONI
+            <span>↗</span>
+
+        </a>
+
+    </div>
+
 </section>
-
-
-
-
-
-        <!-- GALLERY -->
-        <section class="section gallery" id="gallery">
-
-            <div class="section-label">
-                03 — MOMENTI DA RICORDARE
-            </div>
-
-            <div class="gallery-heading">
-
-                <span>LA NOSTRA ATMOSFERA</span>
-
-                <h2>
-                    UNO SGUARDO<br>
-                    AL NOSTRO MONDO.
-                </h2>
-
-            </div>
-
-            <div class="gallery-grid">
-
-                <div class="gallery-item">
-                    <img src="images/gallery/foto-1.jpg"
-                         alt="Crema & Cioccolato"
-                         loading="lazy">
-                </div>
-
-                <div class="gallery-item">
-                    <img src="images/gallery/foto-2.jpg"
-                         alt="I nostri momenti"
-                         loading="lazy">
-                </div>
-
-                <div class="gallery-item">
-                    <img src="images/gallery/foto-3.jpg"
-                         alt="La nostra atmosfera"
-                         loading="lazy">
-                </div>
-
-                <div class="gallery-item">
-                    <img src="images/gallery/foto-4.jpg"
-                         alt="Il piacere del gusto"
-                         loading="lazy">
-                </div>
-
-            </div>
-
-        </section>
-
 
         <!-- CONTATTI -->
         <section class="section contacts" id="contatti">
 
-            <div class="section-label">
-                04 — VI ASPETTIAMO
-            </div>
-
-            <div class="contacts-content">
-
-                <span>IL PROSSIMO MOMENTO SPECIALE?</span>
-
-                <h2>
-                    POTREBBE<br>
-                    INIZIARE QUI.
-                </h2>
-
+           
                 <div class="contact-details">
 
                     <div>
@@ -424,28 +453,115 @@
 
 
     <!-- FOOTER -->
-    <footer class="footer">
+<footer class="site-footer">
 
+    <div class="footer-main">
+
+        <!-- BRAND -->
         <div class="footer-brand">
-            CREMA <span>&</span> CIOCCOLATO
+
+            <img
+                src="images/logo/logo-crema-cioccolato.png"
+                alt="Crema & Cioccolato"
+                class="footer-logo"
+            >
+
+
+            <span class="footer-location">
+                PIEVE TESINO · TRENTINO
+            </span>
+
         </div>
 
-        <p>
-            Il piacere di ogni momento.
-        </p>
+        <!-- ESPLORA -->
+        <div class="footer-column">
+
+            <h3>ESPLORA</h3>
+
+            <a href="gelateria.html">Gelateria</a>
+            <a href="caffetteria.html">Caffetteria</a>
+            <a href="dolci.html">Dolci</a>
+            <a href="eventi.html">Eventi</a>
+
+        </div>
+
+        <!-- CONTATTI -->
+        <div class="footer-column">
+
+            <h3>CONTATTI</h3>
+
+            <a href="https://wa.me/393207012776"
+               target="_blank"
+               rel="noopener">
+                WhatsApp
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Crema+%26+Cioccolato+Pieve+Tesino+Trento"
+               target="_blank"
+               rel="noopener">
+                Come raggiungerci
+            </a>
+
+        </div>
+
+        </div>
+
+    <!-- FIRMA AUTORE -->
+    <div class="footer-credit">
+
+        <span class="footer-credit-label">POWERED BY</span>
+
+        <a href="https://www.instagram.com/realcam05"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Visita il profilo Instagram di Francesco">
+
+            <img src="images/logo/firmad'autore.png"
+                 alt="Francesco Camarda"
+                 class="footer-signature">
+
+        </a>
+
+    </div>
+
+    <!-- FASCIA LEGALE -->
+    <div class="footer-legal">
+
+        <div class="footer-company">
+
+            <p>
+                Crema & Cioccolato Gelateria Bar Caffè Centrale S.r.l.
+            </p>
+
+            <p>
+                P. IVA 02809090224
+            </p>
+
+            <p>
+                Piazza Giuseppe Garibaldi, 4 · 38050 Pieve Tesino (TN)
+            </p>
+
+
+        </div>
 
         <div class="footer-bottom">
 
-            <span>© 2026 CREMA & CIOCCOLATO</span>
+            <div class="footer-legal-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="cookie.html">Cookie Policy</a>
+                <a href="note-legali.html">Note legali</a>
+            </div>
 
-            <span>PIEVE TESINO · TRENTINO</span>
-
-            <a href="#home">TORNA SU ↑</a>
+            <span>
+                © 2026 Crema & Cioccolato
+            </span>
 
         </div>
 
-    </footer>
+    </div>
+    
 
+</footer>
 
     <!-- JAVASCRIPT -->
     <script src="js/script.js"></script>
